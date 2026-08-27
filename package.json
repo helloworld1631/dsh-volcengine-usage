@@ -1,0 +1,52 @@
+{
+  "name": "dsh-volcengine-usage",
+  "version": "0.1.0",
+  "description": "Draggable Volcengine Coding Plan usage monitor for DeepSeek Harness Web",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime"
+      ],
+      "platform": "web"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-credentials": ">=0.1.0-rc.6 <1"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "volcengine",
+    "usage-monitor"
+  ],
+  "license": "MIT",
+  "author": "helloworld1631",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/helloworld1631/dsh-volcengine-usage.git"
+  },
+  "homepage": "https://github.com/helloworld1631/dsh-volcengine-usage#readme",
+  "bugs": {
+    "url": "https://github.com/helloworld1631/dsh-volcengine-usage/issues"
+  },
+  "files": [
+    "lib",
+    "docs",
+    "assets",
+    "screenshots.json",
+    "CHANGELOG.md",
+    "cordis.patch.yml",
+    "SECURITY.md"
+  ]
+}
