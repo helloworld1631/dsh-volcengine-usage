@@ -1,0 +1,7 @@
+node_modules/
+*.log
+*.bak*
+.credentials.yaml
+.env
+.DS_Store
+Thumbs.db
