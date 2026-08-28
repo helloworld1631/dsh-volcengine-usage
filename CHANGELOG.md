@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- 提交 DSH Market 收录申请：[awesome-dsh-plugin/awesome-dsh-plugin#3617](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/3617)。
+- 增加 Market 产品截图清单，并说明与已有社区额度插件的差异。
+
 ## 0.1.1
 
 - 将容易误解的“会话”标签修正为“5小时”。

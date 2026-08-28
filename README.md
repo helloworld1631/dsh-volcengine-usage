@@ -2,6 +2,8 @@
 
 一个用于 DeepSeek Harness Web 的火山引擎 Coding Plan 用量监控插件。
 
+已提交至 [DSH Market（PR #3617）](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/3617)，欢迎通过 GitHub 下载试用。当前状态是等待维护者审核，尚未声明为已收录。
+
 插件在 DSH 页面显示可拖动的用量卡片，展示 5 小时、每周和每月用量百分比。卡片坐标保存在浏览器本地，刷新或重启后仍会保留。
 
 <img width="373" height="188" alt="image" src="https://github.com/user-attachments/assets/f86036a1-9d00-4c59-98e4-764708b28209" />
