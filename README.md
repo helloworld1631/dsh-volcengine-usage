@@ -2,13 +2,23 @@
 
 一个用于 DeepSeek Harness Web 的火山引擎 Coding Plan 用量监控插件。
 
-插件在 DSH 页面显示可拖动的用量卡片，展示会话、每周和每月用量百分比。卡片坐标保存在浏览器本地，刷新或重启后仍会保留。
+插件在 DSH 页面显示可拖动的用量卡片，展示 5 小时、每周和每月用量百分比。卡片坐标保存在浏览器本地，刷新或重启后仍会保留。
 
-![用量卡片](assets/usage-card.png)
+## 为什么做这个
+
+我是 Coding Plan 的个人轻度用户。火山引擎为 Agent Plan 提供了正式的套餐用量查询 API，但 Coding Plan 没有对应的公开余量 API；控制台只能看到整体百分比，也不能回溯单次请求或按模型拆分。
+
+![Agent Plan 有正式的套餐用量查询 API](assets/agent-plan-api-docs.png)
+
+GLM 模型计费倍率优惠结束后，我发现 Claude 或 DSH 使用 GLM-latest 处理任务时，5 小时额度有时不到一小时就会耗尽。奇妙的是，一些已经写好 usage skill 的任务，实际比较下来仍然是 DeepSeek V4 Flash 或 GLM 完成得更好，Minimax-M3 或豆包 2.1 Pro 并不能稳定替代。
+
+因此我做了这个小部件：不改变自己的模型选择，只把 Coding Plan 的整体额度放到 DSH 页面里，让消耗速度随时可见。
+
+这个插件使用登录后的控制台网页 Cookie 调用控制台内部页面请求，并非火山引擎承诺稳定的公开 Coding Plan API。Cookie 可能过期，接口也可能变化；使用、排障或二次开发时，请始终避免在聊天、日志、Issue 或代码中泄露 Cookie、Web ID、CSRF token 等会话信息。
 
 ## 功能
 
-- 展示会话、每周和每月用量百分比
+- 展示 5 小时、每周和每月用量百分比
 - 点击 `↻` 手动刷新，每 5 分钟自动刷新
 - 拖动标题栏移动卡片并记忆位置
 - Cookie 和 Web ID 只在 DSH 服务端读取，不发送给浏览器
@@ -78,19 +88,6 @@ refs:
 ## 二次开发
 
 接口契约、返回字段、扩展示例见 [docs/API.md](docs/API.md)。
-
-## DSH Market 收录
-
-发布 GitHub 仓库并满足社区目录要求后，向 `awesome-dsh-plugin/awesome-dsh-plugin` 提交：
-
-```yaml
-url: https://github.com/helloworld1631/dsh-volcengine-usage
-name: helloworld1631/dsh-volcengine-usage
-category: usage
-description:
-  en: A draggable Volcengine Coding Plan usage monitor for DeepSeek Harness Web.
-  zh: 一个可拖动的 DeepSeek Harness Web 火山引擎 Coding Plan 用量监控插件。
-```
 
 ## License
 

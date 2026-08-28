@@ -1,6 +1,6 @@
 {
   "name": "dsh-volcengine-usage",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Draggable Volcengine Coding Plan usage monitor for DeepSeek Harness Web",
   "type": "module",
   "main": "lib/index.js",
@@ -44,7 +44,6 @@
     "lib",
     "docs",
     "assets",
-    "screenshots.json",
     "CHANGELOG.md",
     "cordis.patch.yml",
     "SECURITY.md"
