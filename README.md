@@ -4,6 +4,9 @@
 
 插件在 DSH 页面显示可拖动的用量卡片，展示 5 小时、每周和每月用量百分比。卡片坐标保存在浏览器本地，刷新或重启后仍会保留。
 
+<img width="373" height="188" alt="image" src="https://github.com/user-attachments/assets/f86036a1-9d00-4c59-98e4-764708b28209" />
+
+
 ## 为什么做这个
 
 我是 Coding Plan 的个人轻度用户。火山引擎为 Agent Plan 提供了正式的套餐用量查询 API，但 Coding Plan 没有对应的公开余量 API；控制台只能看到整体百分比，也不能回溯单次请求或按模型拆分。
