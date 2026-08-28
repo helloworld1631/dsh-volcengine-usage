@@ -44,6 +44,7 @@
     "lib",
     "docs",
     "assets",
+    "screenshots.json",
     "CHANGELOG.md",
     "cordis.patch.yml",
     "SECURITY.md"

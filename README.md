@@ -6,7 +6,6 @@
 
 <img width="373" height="188" alt="image" src="https://github.com/user-attachments/assets/f86036a1-9d00-4c59-98e4-764708b28209" />
 
-
 ## 为什么做这个
 
 我是 Coding Plan 的个人轻度用户。火山引擎为 Agent Plan 提供了正式的套餐用量查询 API，但 Coding Plan 没有对应的公开余量 API；控制台只能看到整体百分比，也不能回溯单次请求或按模型拆分。
@@ -18,6 +17,15 @@ GLM 模型计费倍率优惠结束后，我发现 Claude 或 DSH 使用 GLM-late
 因此我做了这个小部件：不改变自己的模型选择，只把 Coding Plan 的整体额度放到 DSH 页面里，让消耗速度随时可见。
 
 这个插件使用登录后的控制台网页 Cookie 调用控制台内部页面请求，并非火山引擎承诺稳定的公开 Coding Plan API。Cookie 可能过期，接口也可能变化；使用、排障或二次开发时，请始终避免在聊天、日志、Issue 或代码中泄露 Cookie、Web ID、CSRF token 等会话信息。
+
+## 与已有社区插件的关系
+
+开发这个插件时，我曾以 `volcengine` 为关键词搜索 DSH 插件，但没有找到直接对应的结果。直到准备向 DSH Market 投稿、逐项检查官方目录时，才发现社区中已经存在相关项目：
+
+- [YZz-S/dsh-billing-balance](https://github.com/YZz-S/dsh-billing-balance) 同时提供 DeepSeek API 余额与火山方舟 Coding/Agent Plan 套餐额度，并在设置页、输入区和悬浮按钮等位置展示信息；其 [DSH Market 条目](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/blob/main/data/plugins/YZz-S__dsh-billing-balance.yml) 已经收录。
+- [wenzetan/dsh-quota-panel](https://github.com/wenzetan/dsh-quota-panel) 是覆盖多个服务商的通用余额与套餐额度面板；其 [DSH Market 条目](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/blob/main/data/plugins/wenzetan__dsh-quota-panel.yml) 也已经收录。
+
+本项目不是上述项目的分叉。它保留了我最初需要的窄场景：仅显示火山 Coding Plan 的三个额度窗口，使用控制台登录态而不是要求用户配置火山控制面 AK/SK，并提供一个简单、可拖动的完整卡片。这个方案方便只在控制台查看额度的个人用户，但代价是 Cookie 会过期，而且内部接口可能变化。请根据自己的凭据条件和使用习惯选择更合适的插件。
 
 ## 功能
 
